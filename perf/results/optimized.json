@@ -1,0 +1,643 @@
+{
+  "label": "optimized",
+  "date": "2026-12-21T06:55:34.538Z",
+  "env": {
+    "chrome": "Chrome/159.0.8154.58",
+    "node": "v24.11.0",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "cores": 16,
+    "memGb": 16,
+    "platform": "Windows_NT 10.0.26300"
+  },
+  "settings": {
+    "datasetSize": 10000,
+    "runs": 5,
+    "viewport": "1440x900",
+    "mockLatencyMs": 200,
+    "build": "vite build with react-dom/profiling (PROFILE=1)"
+  },
+  "summary": {
+    "load": {
+      "tableReadyMs": 763.3000000007451,
+      "lcpMs": 548,
+      "mountRenderMs": 11.600000001490116,
+      "domNodes": 512,
+      "rowsInDom": 24,
+      "loadBlockingMs": 0
+    },
+    "idle": {
+      "commits": 5,
+      "renderMs": 0.09999999962747097,
+      "maxCommitMs": 0.09999999962747097,
+      "rowRenders": 0,
+      "interactions": 0,
+      "maxInteractionMs": 0,
+      "meanInteractionMs": 0,
+      "longTasks": 0,
+      "blockingMs": 0,
+      "elapsedMs": 5020.9000000003725
+    },
+    "search": {
+      "commits": 9,
+      "renderMs": 24.499999998137355,
+      "maxCommitMs": 6.099999999627471,
+      "rowRenders": 24,
+      "interactions": 6,
+      "maxInteractionMs": 32,
+      "meanInteractionMs": 22.857142857142858,
+      "longTasks": 0,
+      "blockingMs": 0,
+      "elapsedMs": 2497.4000000003725
+    },
+    "sort": {
+      "commits": 2,
+      "renderMs": 4.899999996647239,
+      "maxCommitMs": 4.899999996647239,
+      "rowRenders": 24,
+      "interactions": 1,
+      "maxInteractionMs": 32,
+      "meanInteractionMs": 32,
+      "longTasks": 0,
+      "blockingMs": 0,
+      "elapsedMs": 1540.5
+    },
+    "select": {
+      "commits": 3,
+      "renderMs": 0.2999999988824129,
+      "maxCommitMs": 0.2999999988824129,
+      "rowRenders": 1,
+      "interactions": 1,
+      "maxInteractionMs": 24,
+      "meanInteractionMs": 24,
+      "longTasks": 0,
+      "blockingMs": 0,
+      "elapsedMs": 1527
+    },
+    "filter": {
+      "commits": 2,
+      "renderMs": 4.699999999254942,
+      "maxCommitMs": 4.699999999254942,
+      "rowRenders": 24,
+      "interactions": 1,
+      "maxInteractionMs": 32,
+      "meanInteractionMs": 32,
+      "longTasks": 0,
+      "blockingMs": 0,
+      "elapsedMs": 1532.199999999255
+    },
+    "scroll": {
+      "commits": 180,
+      "renderMs": 347.89999998919666,
+      "maxCommitMs": 9.900000000372529,
+      "rowRenders": 5881,
+      "interactions": 0,
+      "maxInteractionMs": 0,
+      "meanInteractionMs": 0,
+      "longTasks": 0,
+      "blockingMs": 0,
+      "elapsedMs": 2624.300000000745,
+      "frames": 180,
+      "meanFrameMs": 14.526666666670806,
+      "p95FrameMs": 20.40000000037253,
+      "jankyFrames": 0,
+      "fps": 68.83891693435395
+    },
+    "memory": {
+      "jsHeapMb": 10.205883026123047,
+      "nodes": 1900,
+      "layoutCount": 0,
+      "recalcStyleCount": 0
+    }
+  },
+  "scaling": [
+    {
+      "size": 2000,
+      "tableReadyMs": 746.9000000003725,
+      "lcpMs": 544,
+      "mountRenderMs": 6.400000002235174,
+      "domNodes": 512,
+      "rowsInDom": 24,
+      "loadBlockingMs": 0,
+      "jsHeapMb": 5.279747009277344,
+      "nodes": 1136,
+      "layoutCount": 0,
+      "recalcStyleCount": 0
+    },
+    {
+      "size": 5000,
+      "tableReadyMs": 765.9000000003725,
+      "lcpMs": 568,
+      "mountRenderMs": 8.5,
+      "domNodes": 512,
+      "rowsInDom": 24,
+      "loadBlockingMs": 0,
+      "jsHeapMb": 6.772716522216797,
+      "nodes": 1136,
+      "layoutCount": 0,
+      "recalcStyleCount": 0
+    },
+    {
+      "size": 10000,
+      "tableReadyMs": 762.6999999992549,
+      "lcpMs": 556,
+      "mountRenderMs": 11.899999998509884,
+      "domNodes": 512,
+      "rowsInDom": 24,
+      "loadBlockingMs": 0,
+      "jsHeapMb": 9.270439147949219,
+      "nodes": 1136,
+      "layoutCount": 0,
+      "recalcStyleCount": 0
+    },
+    {
+      "size": 20000,
+      "tableReadyMs": 791.1999999992549,
+      "lcpMs": 564,
+      "mountRenderMs": 15.499999998137355,
+      "domNodes": 512,
+      "rowsInDom": 24,
+      "loadBlockingMs": 18,
+      "jsHeapMb": 14.311931610107422,
+      "nodes": 1136,
+      "layoutCount": 0,
+      "recalcStyleCount": 0
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "load": {
+        "tableReadyMs": 767.9000000003725,
+        "lcpMs": 548,
+        "mountRenderMs": 11.400000000372529,
+        "domNodes": 512,
+        "rowsInDom": 24,
+        "loadBlockingMs": 0
+      },
+      "idle": {
+        "commits": 5,
+        "renderMs": 0.2000000011175871,
+        "maxCommitMs": 0.10000000149011612,
+        "rowRenders": 0,
+        "interactions": 0,
+        "maxInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 5029.300000000745
+      },
+      "search": {
+        "commits": 9,
+        "renderMs": 25.200000002980232,
+        "maxCommitMs": 7.100000001490116,
+        "rowRenders": 24,
+        "interactions": 5,
+        "maxInteractionMs": 48,
+        "meanInteractionMs": 25.6,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 2525.4000000003725
+      },
+      "rowsAfterClear": "10,000 rows",
+      "sort": {
+        "commits": 2,
+        "renderMs": 2.699999999254942,
+        "maxCommitMs": 2.699999999254942,
+        "rowRenders": 24,
+        "interactions": 1,
+        "maxInteractionMs": 24,
+        "meanInteractionMs": 24,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1529
+      },
+      "select": {
+        "commits": 3,
+        "renderMs": 0.19999999925494194,
+        "maxCommitMs": 0.09999999962747097,
+        "rowRenders": 1,
+        "interactions": 1,
+        "maxInteractionMs": 24,
+        "meanInteractionMs": 24,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1523.0999999996275
+      },
+      "filter": {
+        "commits": 3,
+        "renderMs": 6.199999999254942,
+        "maxCommitMs": 6.099999999627471,
+        "rowRenders": 24,
+        "interactions": 1,
+        "maxInteractionMs": 32,
+        "meanInteractionMs": 32,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1536.4000000003725
+      },
+      "scroll": {
+        "commits": 180,
+        "renderMs": 349.6999999806285,
+        "maxCommitMs": 9.700000001117587,
+        "rowRenders": 5881,
+        "interactions": 0,
+        "maxInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 2625.699999999255,
+        "frames": 180,
+        "meanFrameMs": 14.534444444440306,
+        "p95FrameMs": 20.40000000037253,
+        "jankyFrames": 0,
+        "fps": 68.80207935175112
+      },
+      "memory": {
+        "jsHeapMb": 10.285449981689453,
+        "nodes": 1900,
+        "layoutCount": 0,
+        "recalcStyleCount": 0
+      }
+    },
+    {
+      "run": 2,
+      "load": {
+        "tableReadyMs": 770.2000000011176,
+        "lcpMs": 552,
+        "mountRenderMs": 16.499999998137355,
+        "domNodes": 512,
+        "rowsInDom": 24,
+        "loadBlockingMs": 5
+      },
+      "idle": {
+        "commits": 5,
+        "renderMs": 0.20000000298023224,
+        "maxCommitMs": 0.10000000149011612,
+        "rowRenders": 0,
+        "interactions": 0,
+        "maxInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 5015.5999999996275
+      },
+      "search": {
+        "commits": 9,
+        "renderMs": 17.5,
+        "maxCommitMs": 6.099999999627471,
+        "rowRenders": 24,
+        "interactions": 6,
+        "maxInteractionMs": 40,
+        "meanInteractionMs": 26.666666666666668,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 2493.199999999255
+      },
+      "rowsAfterClear": "10,000 rows",
+      "sort": {
+        "commits": 2,
+        "renderMs": 10.100000001490116,
+        "maxCommitMs": 10.100000001490116,
+        "rowRenders": 24,
+        "interactions": 1,
+        "maxInteractionMs": 48,
+        "meanInteractionMs": 48,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1566
+      },
+      "select": {
+        "commits": 3,
+        "renderMs": 0.30000000074505806,
+        "maxCommitMs": 0.30000000074505806,
+        "rowRenders": 1,
+        "interactions": 1,
+        "maxInteractionMs": 24,
+        "meanInteractionMs": 24,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1514.300000000745
+      },
+      "filter": {
+        "commits": 2,
+        "renderMs": 4.699999999254942,
+        "maxCommitMs": 4.699999999254942,
+        "rowRenders": 24,
+        "interactions": 1,
+        "maxInteractionMs": 24,
+        "meanInteractionMs": 24,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1531.800000000745
+      },
+      "scroll": {
+        "commits": 180,
+        "renderMs": 319.4000000022352,
+        "maxCommitMs": 10.799999995157123,
+        "rowRenders": 5881,
+        "interactions": 0,
+        "maxInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 2538.5999999996275,
+        "frames": 180,
+        "meanFrameMs": 14.052777777777777,
+        "p95FrameMs": 18.800000000745058,
+        "jankyFrames": 0,
+        "fps": 71.16030836133623
+      },
+      "memory": {
+        "jsHeapMb": 10.205883026123047,
+        "nodes": 1900,
+        "layoutCount": 0,
+        "recalcStyleCount": 0
+      }
+    },
+    {
+      "run": 3,
+      "load": {
+        "tableReadyMs": 762.1999999992549,
+        "lcpMs": 548,
+        "mountRenderMs": 12.100000001490116,
+        "domNodes": 512,
+        "rowsInDom": 24,
+        "loadBlockingMs": 0
+      },
+      "idle": {
+        "commits": 5,
+        "renderMs": 0,
+        "maxCommitMs": 0,
+        "rowRenders": 0,
+        "interactions": 0,
+        "maxInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 5020.9000000003725
+      },
+      "search": {
+        "commits": 9,
+        "renderMs": 24.499999998137355,
+        "maxCommitMs": 5.099999999627471,
+        "rowRenders": 24,
+        "interactions": 6,
+        "maxInteractionMs": 32,
+        "meanInteractionMs": 21.333333333333332,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 2496
+      },
+      "rowsAfterClear": "10,000 rows",
+      "sort": {
+        "commits": 2,
+        "renderMs": 4,
+        "maxCommitMs": 4,
+        "rowRenders": 24,
+        "interactions": 1,
+        "maxInteractionMs": 32,
+        "meanInteractionMs": 32,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1533.7000000011176
+      },
+      "select": {
+        "commits": 3,
+        "renderMs": 0.5,
+        "maxCommitMs": 0.2999999988824129,
+        "rowRenders": 1,
+        "interactions": 1,
+        "maxInteractionMs": 24,
+        "meanInteractionMs": 24,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1527
+      },
+      "filter": {
+        "commits": 2,
+        "renderMs": 5.000000001862645,
+        "maxCommitMs": 5.000000001862645,
+        "rowRenders": 24,
+        "interactions": 1,
+        "maxInteractionMs": 32,
+        "meanInteractionMs": 32,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1532.199999999255
+      },
+      "scroll": {
+        "commits": 180,
+        "renderMs": 329.6999999899417,
+        "maxCommitMs": 10,
+        "rowRenders": 5881,
+        "interactions": 0,
+        "maxInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 2601.199999999255,
+        "frames": 180,
+        "meanFrameMs": 14.401666666670806,
+        "p95FrameMs": 19.700000001117587,
+        "jankyFrames": 0,
+        "fps": 69.43640782314866
+      },
+      "memory": {
+        "jsHeapMb": 10.19894790649414,
+        "nodes": 1900,
+        "layoutCount": 0,
+        "recalcStyleCount": 0
+      }
+    },
+    {
+      "run": 4,
+      "load": {
+        "tableReadyMs": 760.7000000011176,
+        "lcpMs": 552,
+        "mountRenderMs": 11.499999998137355,
+        "domNodes": 512,
+        "rowsInDom": 24,
+        "loadBlockingMs": 0
+      },
+      "idle": {
+        "commits": 5,
+        "renderMs": 0,
+        "maxCommitMs": 0,
+        "rowRenders": 0,
+        "interactions": 0,
+        "maxInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 5017.5
+      },
+      "search": {
+        "commits": 9,
+        "renderMs": 27.59999999962747,
+        "maxCommitMs": 8,
+        "rowRenders": 24,
+        "interactions": 7,
+        "maxInteractionMs": 32,
+        "meanInteractionMs": 22.857142857142858,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 2497.4000000003725
+      },
+      "rowsAfterClear": "10,000 rows",
+      "sort": {
+        "commits": 2,
+        "renderMs": 5.600000001490116,
+        "maxCommitMs": 5.600000001490116,
+        "rowRenders": 24,
+        "interactions": 1,
+        "maxInteractionMs": 32,
+        "meanInteractionMs": 32,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1541.5999999996275
+      },
+      "select": {
+        "commits": 3,
+        "renderMs": 0.2999999988824129,
+        "maxCommitMs": 0.2999999988824129,
+        "rowRenders": 1,
+        "interactions": 1,
+        "maxInteractionMs": 16,
+        "meanInteractionMs": 16,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1530.800000000745
+      },
+      "filter": {
+        "commits": 2,
+        "renderMs": 4.100000001490116,
+        "maxCommitMs": 4.100000001490116,
+        "rowRenders": 24,
+        "interactions": 1,
+        "maxInteractionMs": 32,
+        "meanInteractionMs": 32,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1535.6000000014901
+      },
+      "scroll": {
+        "commits": 180,
+        "renderMs": 359.600000012666,
+        "maxCommitMs": 9.900000000372529,
+        "rowRenders": 5881,
+        "interactions": 0,
+        "maxInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 2654.9000000003725,
+        "frames": 180,
+        "meanFrameMs": 14.697777777775709,
+        "p95FrameMs": 20.40000000037253,
+        "jankyFrames": 0,
+        "fps": 68.03749622014868
+      },
+      "memory": {
+        "jsHeapMb": 10.223892211914062,
+        "nodes": 1900,
+        "layoutCount": 0,
+        "recalcStyleCount": 0
+      }
+    },
+    {
+      "run": 5,
+      "load": {
+        "tableReadyMs": 763.3000000007451,
+        "lcpMs": 548,
+        "mountRenderMs": 11.600000001490116,
+        "domNodes": 512,
+        "rowsInDom": 24,
+        "loadBlockingMs": 0
+      },
+      "idle": {
+        "commits": 5,
+        "renderMs": 0.09999999962747097,
+        "maxCommitMs": 0.09999999962747097,
+        "rowRenders": 0,
+        "interactions": 0,
+        "maxInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 5029.300000000745
+      },
+      "search": {
+        "commits": 9,
+        "renderMs": 21.800000000745058,
+        "maxCommitMs": 5.799999998882413,
+        "rowRenders": 24,
+        "interactions": 7,
+        "maxInteractionMs": 24,
+        "meanInteractionMs": 22.857142857142858,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 2511.60000000149
+      },
+      "rowsAfterClear": "10,000 rows",
+      "sort": {
+        "commits": 2,
+        "renderMs": 4.899999996647239,
+        "maxCommitMs": 4.899999996647239,
+        "rowRenders": 24,
+        "interactions": 1,
+        "maxInteractionMs": 32,
+        "meanInteractionMs": 32,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1540.5
+      },
+      "select": {
+        "commits": 3,
+        "renderMs": 0.2999999988824129,
+        "maxCommitMs": 0.2999999988824129,
+        "rowRenders": 1,
+        "interactions": 1,
+        "maxInteractionMs": 16,
+        "meanInteractionMs": 16,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1531.8999999985099
+      },
+      "filter": {
+        "commits": 2,
+        "renderMs": 3.0000000037252903,
+        "maxCommitMs": 2.900000002235174,
+        "rowRenders": 24,
+        "interactions": 1,
+        "maxInteractionMs": 16,
+        "meanInteractionMs": 16,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 1523.5
+      },
+      "scroll": {
+        "commits": 180,
+        "renderMs": 347.89999998919666,
+        "maxCommitMs": 9.200000001117587,
+        "rowRenders": 5881,
+        "interactions": 0,
+        "maxInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "blockingMs": 0,
+        "elapsedMs": 2624.300000000745,
+        "frames": 180,
+        "meanFrameMs": 14.526666666670806,
+        "p95FrameMs": 21,
+        "jankyFrames": 0,
+        "fps": 68.83891693435395
+      },
+      "memory": {
+        "jsHeapMb": 10.20516586303711,
+        "nodes": 1900,
+        "layoutCount": 0,
+        "recalcStyleCount": 0
+      }
+    }
+  ]
+}

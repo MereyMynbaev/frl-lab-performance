@@ -1,45 +1,50 @@
 # FRL Lab — performance profiling and optimization (Assignment 2)
 
-> **This commit is `v1-baseline`: the intentionally unoptimized version.** The Training log page
-> renders all 10 000 rows, recomputes filtering/sorting/statistics on every render, re-renders the
-> whole page every second, creates new callbacks per row and ships every page plus ExcelJS in one
-> initial bundle. See the `main` branch / tag `v2-optimized` for the optimized version and the report.
+Assignment 2 ("Performance Profiling and Optimization of a Data-Intensive Frontend Application").
+It continues **FRL Lab** from Assignment 1, the React interface of the master's thesis module
+*"A Software Module for Testing and Experimental Evaluation of an FRL Architecture Using Urban
+Transportation Data"*.
 
-# FRL Lab — modular frontend for evaluating an FRL traffic-signal architecture
+The data-intensive part is the new **Training log** page. It shows one record per training
+episode of every run (experiment, method, seed, episode, reward, queue, waiting time,
+throughput, ε, FedAvg round, update traffic). The default size is **10 000 records**, and you
+can switch between 2 000 and 20 000. The page has search, filters, sorting, per-method
+statistics (mean ± 95% CI, p95, histogram), row details and XLSX export.
 
-FRL Lab is a single-page application for **testing and experimental evaluation of a federated reinforcement
-learning (FRL) architecture for traffic-signal control**. It is the web interface of the master's thesis
-*"A Software Module for Testing and Experimental Evaluation of an FRL Architecture Using Urban Transportation Data"*
-and was built for **Assignment 1 — Design and Implementation of a Modular Frontend Application Architecture**.
+> The back end (Python, PyTorch, SUMO) is replaced by a mock REST API. All values are
+> **synthetic demo data**, not thesis results.
 
-Researchers configure experiments (SUMO scenario, control method, traffic-flow pattern, FedAvg aggregation interval,
-episodes, seeds), start runs and watch them live, inspect automated validation checks and compare
-**fixed-time control vs independent DQN vs FRL (DQN + FedAvg)** as **mean ± 95% confidence interval**.
-An administrator manages users, roles and the scenario registry.
+## Two versions
 
-> The Python/PyTorch/SUMO back end is replaced by an in-memory mock REST API with the same contract.
-> All numbers shown in the app are **synthetic demo data**, not thesis results.
+| Version | Where | What it is |
+|---|---|---|
+| **v1 — baseline** | tag `v1-baseline`, branch `baseline` | The Training log written in a straightforward way. It renders all rows, recomputes data on every render, re-renders the whole page every second, passes new callbacks per row, and puts every page plus ExcelJS into one bundle. |
+| **v2 — optimized** | tag `v2-optimized`, branch `main` | `React.memo`, `useMemo`, `useCallback`, state colocation, react-window virtualization, `React.lazy` + `Suspense` routes, and on-demand ExcelJS. |
 
-The focus is the architecture: **feature-based modules**, **Container/Presenter**, **Redux Toolkit** for
-domain state, **Context API** for UI preferences and permissions, and **dependency injection** of the data-access layer.
+Both versions have the same features, data, styles and instrumentation. Compare them with
+`git diff v1-baseline v2-optimized -- src`.
 
-![Architecture](docs/architecture.png)
+## Results (10 000 records, medians)
 
-## Features
+| Metric | v1 | v2 | Change |
+|---|---:|---:|---:|
+| Worst keystroke latency in search (INP-like) | 488 ms | 32 ms | −93% |
+| Sort by a column | 2 328 ms | 32 ms | −99% |
+| Select a row | 768 ms | 24 ms | −97% |
+| Main-thread blocking while idle (5 s) | 2 328 ms | 0 ms | −100% |
+| Row renders while idle (5 s) | 60 000 | 0 | −100% |
+| Scrolling | 6.7 FPS | 68.8 FPS | +932% |
+| DOM elements | 130 172 | 512 | −99.6% |
+| JS heap after GC | 98.8 MB | 10.2 MB | −90% |
+| Lighthouse score / TBT (Training log) | 64 / 2 627 ms | 100 / 0 ms | |
+| Lighthouse user flow INP | 492 ms | 35 ms | −93% |
+| Initial JS (gzip) | 409 kB | 133 kB | −68% |
 
-| Module | What it does |
-|---|---|
-| **auth** | Sign in, session restore, route guard, role guard (`admin` / `researcher` / `viewer`), profile editing |
-| **experiments** | Experiment registry with search/filters, new-experiment form, start runs, live progress (polling), cancel/retry runs with optimistic update & rollback, mean ± 95% CI per metric, learning curve, validation checks, CSV export |
-| **dashboard** | Method comparison with CI error bars, learning curves, method table, FedAvg aggregation-frequency sweep; filters by scenario and flow pattern |
-| **notifications** | Header bell with unread badge, run finished/failed and data-quality alerts, mark read / mark all read |
-| **admin** | Users & roles (change role, enable/disable), SUMO scenario registry (enable/disable), audit log, system statistics |
-| **settings** | Theme, density, reduced motion (Context API); **network simulation** for the mock API (failure rate, latency) |
-
-## Tech stack
-
-React 19 · TypeScript (strict) · Vite 6 · Redux Toolkit 2 (slices, `createAsyncThunk`, entity adapters, listener middleware) · React Router 7 (lazy routes) · Vitest + Testing Library · ESLint 9 (architecture boundaries enforced).
-Charts are dependency-free SVG components (bar chart with confidence-interval whiskers, line chart).
+Full results:
+- [perf/RESULTS.md](perf/RESULTS.md): 30 metrics, the ablation study, and how the page scales with dataset size.
+- [Technical report](docs/Technical_Report.pdf) ([docx](docs/Technical_Report.docx)).
+- Charts are in `perf/charts/`, screenshots in `perf/screenshots/`, Lighthouse reports in `perf/lighthouse/`, bundle treemaps in `perf/bundle/`.
+- DevTools traces are in `perf/traces/`. Open them in Chrome DevTools: Performance → Load profile.
 
 ## Getting started
 
@@ -47,75 +52,73 @@ Requirements: **Node.js 20+** and npm.
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173
+npm run dev                 # http://localhost:5173 → Training log
 ```
 
-Demo accounts (one-click buttons on the login page):
+Sign in with the **Researcher** button (`researcher@frl.lab` / `research123`). Other demo
+accounts: `admin@frl.lab` / `admin123`, `viewer@frl.lab` / `viewer123`.
 
-| Role | Email | Password | Can do |
-|---|---|---|---|
-| Admin | `admin@frl.lab` | `admin123` | everything + **Admin** console |
-| Researcher | `researcher@frl.lab` | `research123` | create/start experiments, cancel/retry runs |
-| Viewer | `viewer@frl.lab` | `viewer123` | read-only |
+**Perf HUD.** Open `/training-log?perf=1` to show a small panel with React commits, render time,
+row renders and DOM size (hide it with `?perf=0`). It shows render times only in the profiling
+build:
 
-No backend is required. Data persists in `localStorage`; to reset the demo data, clear the site's local storage.
+```bash
+npm run build:profile && npm run preview   # http://localhost:4173/training-log?perf=1
+```
 
-### Scripts
+You can also profile with the **React DevTools** browser extension (Profiler tab) in `npm run dev`.
+
+## Optimizations (where to look)
+
+| Technique | Code |
+|---|---|
+| `useMemo` for filtering, sorting, statistics, id lookup | `src/features/training-log/containers/TrainingLogPage.tsx` |
+| `useCallback` for stable handlers (functional `setState`) | same file, `hooks/useTrainingLog.ts` |
+| `React.memo` for row, header, toolbar, summary, details, table | `src/features/training-log/ui/*` |
+| State colocation (1 s clock) | `ui/SyncIndicator.tsx` |
+| Virtualization (react-window 2, fixed row height) | `ui/LogTable.tsx` |
+| Formatter hoisted out of render | `ui/LogRow.tsx` |
+| Route-level `React.lazy` + `Suspense` (the login page stays eager) | `src/app/router.tsx`, `src/app/layout/AppLayout.tsx`, `src/features/*/index.ts` |
+| On-demand `import('exceljs')` | `src/features/training-log/model/exportXlsx.ts` |
+
+## Reproducing the measurements
+
+The scripts use puppeteer-core with the installed Chrome. Set `CHROME_PATH` to use another
+Chromium-based browser. They start `vite preview` on port 4173 themselves.
+
+```bash
+git checkout v1-baseline        # or v2-optimized (main)
+npm ci
+npx cross-env ANALYZE=baseline vite build && node perf/bundle-stats.mjs --label baseline
+node perf/lighthouse.mjs --label baseline        # 3 runs: login (desktop/mobile), Training log, user flow
+npm run build:profile && node perf/measure.mjs --label baseline   # 5 runs + dataset-size sweep
+node perf/screenshots.mjs --label baseline --what reports
+node perf/compare.mjs                            # perf/RESULTS.md and perf/charts/*.png (needs both labels)
+```
+
+| Script | Measures |
+|---|---|
+| `perf/measure.mjs` | React `<Profiler>` commits and render time, row render counts, Event Timing interaction latency (INP basis), Long Tasks blocking time, scroll FPS, DOM nodes, JS heap (CDP), optional DevTools trace |
+| `perf/lighthouse.mjs` | Lighthouse 13 navigation reports (desktop and mobile) and a user-flow timespan (INP, TBT) |
+| `perf/bundle-stats.mjs` | Raw, gzip and brotli size of every chunk, and the JS downloaded on first load |
+| `perf/compare.mjs` | Before/after table, improvement %, charts |
+| `perf/ablation/` | The two intermediate variants used to measure each technique separately |
+
+## Other scripts
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the dev server |
-| `npm run build` | Type-check and build for production into `dist/` |
-| `npm run preview` | Serve the production build |
-| `npm test` | Run unit and integration tests (Vitest) |
-| `npm run lint` | ESLint, including the architecture boundary rules |
-| `npm run typecheck` | TypeScript only |
+| `npm run build` | Type-check and production build |
+| `npm run build:profile` | Production build with `react-dom/profiling` (keeps `<Profiler>` timings) |
+| `npm test` | Vitest: 30 tests, including the Training log view model and mock endpoint |
+| `npm run lint` | ESLint, including the feature-boundary rules from Assignment 1 |
 
-### Using the real API
-
-Copy `.env.example` to `.env` and set:
+## Project structure (additions to Assignment 1)
 
 ```
-VITE_USE_MOCK_API=false
-VITE_API_URL=https://your-api.example.com/api
+src/features/training-log/   api, model (slice, logView, exportXlsx), hooks, ui, containers
+src/shared/perf/             perfStore, PerfProfiler (<Profiler>), PerfHud
+src/mocks/trainingLog.ts     deterministic per-episode log generator (≤ 50 000 records)
+perf/                        measurement scripts, results, charts, screenshots, reports, traces
+docs/                        technical report, architecture (from Assignment 1)
 ```
-
-The server (the Python evaluation module) must implement the contract in
-[`src/shared/api/contracts.ts`](src/shared/api/contracts.ts). Only `src/app/services.ts` changes behaviour.
-
-## Demo scenario
-
-1. Sign in as **Researcher** → **Overview**: FRL vs fixed-time and vs independent DQN, CI whiskers, learning curves, aggregation sweep. Filter by *Peak demand*.
-2. **Experiments** → open *Bologna · fixed-time · directional* (draft) → **Start 5 runs** → *Runs* tab: progress bars update live; when runs finish the metrics, CI and the notification badge update.
-3. Open an experiment with a failed seed → *Runs* → **Retry** (optimistic). *Validation checks* tab shows data, update-exchange, action and metric checks.
-4. **Settings → Network simulation**: failure rate 80% → skeletons, error panels with *Try again*, rollback of a run action. Set back to 0%.
-5. Sign in as **Admin** → **Admin**: change a role, disable the *Bologna — Acosta* scenario (it disappears from the new-experiment form), see the audit log.
-6. Sign in as **Viewer**: no Admin link, no Start/Retry buttons; `/admin` shows *Access denied (403)*.
-
-## Project structure
-
-```
-src/
-├── app/            composition root: store, listeners (cross-feature events), router, services, AccessBridge, layout
-├── features/       independent vertical slices
-│   ├── auth/            api/ model/ hooks/ ui/ containers/ index.ts
-│   ├── dashboard/
-│   ├── experiments/
-│   ├── notifications/
-│   ├── settings/
-│   └── admin/
-├── core/           infrastructure: HttpClient + implementations, thunk DI types, token storage, access (useCan)
-├── shared/         business-agnostic: UI kit, charts, hooks, stats (95% CI), CSV, API contract, styles
-├── mocks/          in-memory REST backend (seed DB, run simulation, router, roles, audit)
-└── test/           test utilities
-```
-
-Details: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** · Technical report: **[docs/Technical_Report.docx](docs/Technical_Report.docx)** ([PDF](docs/Technical_Report.pdf)).
-
-## Quality
-
-- `npm test` — 26 tests: statistics (Student-t 95% CI), run slice (optimistic cancel + rollback, double-click guard, silent refresh),
-  run aggregation, dashboard race-condition guard, auth session restore, admin slice (403, role change, rollback),
-  mock backend contract (roles, validation, run lifecycle, analytics), listener-middleware integration, presenter and hook tests.
-- `npm run lint` — fails if a feature imports another feature, or a lower layer imports a higher one.
-- TypeScript `strict` mode, no `any`.

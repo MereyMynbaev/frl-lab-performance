@@ -122,3 +122,10 @@ rendering errors per page.
 3. Register the reducer in `src/app/store.ts` and the route in `src/app/router.tsx`.
 4. Add `<name>` to the `FEATURES` list in `eslint.config.js`.
 5. If it must react to other features, add a listener in `src/app/listeners.ts` — never import another feature.
+
+## 10. Training log and performance instrumentation (Assignment 2)
+
+* `features/training-log` follows the same sub-layers. `model/logView.ts` holds pure functions (filter, sort, summarize) that are unit-tested and memoized in the page. `ui/LogTable.tsx` virtualizes the rows with react-window.
+* Large data is excluded from the dev-only Redux checks (`immutableCheck` / `serializableCheck` `ignoredPaths: ['trainingLog.entries']`).
+* `shared/perf` is cross-cutting instrumentation that every feature may use: `PerfProfiler` wraps a subtree in React `<Profiler>`, `perf.countRender()` counts component renders, and `PerfHud` displays them. The data is exposed on `window.__PERF__` for the measurement scripts in `/perf`.
+* `PROFILE=1` (`npm run build:profile`) aliases `react-dom/client` to `react-dom/profiling`, so `<Profiler>` reports timings in a production build.

@@ -1,0 +1,121 @@
+{
+  "label": "optimized",
+  "jsChunks": 16,
+  "totalJs": {
+    "rawKb": 1390.6,
+    "gzipKb": 420.4,
+    "brotliKb": 349.5
+  },
+  "initialJs": {
+    "files": [
+      "index-luDIsmWz.js"
+    ],
+    "rawKb": 409.3,
+    "gzipKb": 132.7,
+    "brotliKb": 115.2
+  },
+  "files": [
+    {
+      "file": "exceljs.min-C1xdlb-T.js",
+      "rawKb": 918.2,
+      "gzipKb": 263.6,
+      "brotliKb": 212.9
+    },
+    {
+      "file": "index-luDIsmWz.js",
+      "rawKb": 409.3,
+      "gzipKb": 132.7,
+      "brotliKb": 115.2
+    },
+    {
+      "file": "TrainingLogPage-DE8jfUTr.js",
+      "rawKb": 27.7,
+      "gzipKb": 9.7,
+      "brotliKb": 8.7
+    },
+    {
+      "file": "index-gNbB1kfZ.css",
+      "rawKb": 17,
+      "gzipKb": 4.2,
+      "brotliKb": 3.7
+    },
+    {
+      "file": "ExperimentDetailsPage-c4bpp3d8.js",
+      "rawKb": 8,
+      "gzipKb": 3.1,
+      "brotliKb": 2.8
+    },
+    {
+      "file": "DashboardPage-DvWtsIvs.js",
+      "rawKb": 5.8,
+      "gzipKb": 2,
+      "brotliKb": 1.8
+    },
+    {
+      "file": "ExperimentsPage-CRvuKyVV.js",
+      "rawKb": 5.4,
+      "gzipKb": 2.2,
+      "brotliKb": 2
+    },
+    {
+      "file": "AdminPage-BT1NDeDl.js",
+      "rawKb": 5.3,
+      "gzipKb": 1.8,
+      "brotliKb": 1.6
+    },
+    {
+      "file": "LineChart-BQQeOVbi.js",
+      "rawKb": 3.1,
+      "gzipKb": 1.3,
+      "brotliKb": 1.1
+    },
+    {
+      "file": "SettingsPage-CFtGaRzV.js",
+      "rawKb": 2.2,
+      "gzipKb": 1,
+      "brotliKb": 0.8
+    },
+    {
+      "file": "ProfilePage-CUP9G4CM.js",
+      "rawKb": 2.1,
+      "gzipKb": 1,
+      "brotliKb": 0.9
+    },
+    {
+      "file": "labels-CCHvbY7_.js",
+      "rawKb": 1.4,
+      "gzipKb": 0.7,
+      "brotliKb": 0.5
+    },
+    {
+      "file": "NotificationsPage-hWGSZaxa.js",
+      "rawKb": 0.9,
+      "gzipKb": 0.5,
+      "brotliKb": 0.5
+    },
+    {
+      "file": "Card-BLZTSWWj.js",
+      "rawKb": 0.4,
+      "gzipKb": 0.2,
+      "brotliKb": 0.2
+    },
+    {
+      "file": "PageHeader--OC4y8nm.js",
+      "rawKb": 0.3,
+      "gzipKb": 0.2,
+      "brotliKb": 0.2
+    },
+    {
+      "file": "Tabs-CX_BZ6xX.js",
+      "rawKb": 0.3,
+      "gzipKb": 0.2,
+      "brotliKb": 0.2
+    },
+    {
+      "file": "Badge-BgDAqXD4.js",
+      "rawKb": 0.2,
+      "gzipKb": 0.2,
+      "brotliKb": 0.1
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from '@/core/store';
 import { fetchTrainingLog, selectTrainingLog } from '../model/trainingLogSlice';
@@ -12,8 +12,6 @@ export function useTrainingLog(limit: number) {
     void dispatch(fetchTrainingLog({ limit }));
   }, [dispatch, limit]);
 
-  return {
-    ...state,
-    reload: () => void dispatch(fetchTrainingLog({ limit, force: true })),
-  };
+  const reload = useCallback(() => void dispatch(fetchTrainingLog({ limit, force: true })), [dispatch, limit]);
+  return { ...state, reload };
 }

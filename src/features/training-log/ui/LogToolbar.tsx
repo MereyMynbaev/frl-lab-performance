@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { FlowPattern, Method } from '@/shared/api/contracts';
 import { FLOW_LABEL, FLOWS, METHOD_META, METHODS } from '@/shared/api/labels';
 import { SelectField, TextField } from '@/shared/ui';
@@ -12,7 +13,7 @@ interface Props {
   onSizeChange: (size: number) => void;
 }
 
-export function LogToolbar({ filters, onChange, size, onSizeChange }: Props) {
+export const LogToolbar = memo(function LogToolbar({ filters, onChange, size, onSizeChange }: Props) {
   return (
     <div className="log-toolbar">
       <div className="field--grow">
@@ -48,4 +49,4 @@ export function LogToolbar({ filters, onChange, size, onSizeChange }: Props) {
       </label>
     </div>
   );
-}
+});

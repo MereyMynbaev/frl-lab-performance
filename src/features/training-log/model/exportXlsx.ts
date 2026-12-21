@@ -1,8 +1,12 @@
-import ExcelJS from 'exceljs';
 import type { TrainingLogEntry } from '@/shared/api/contracts';
 
-/** Exports rows to an .xlsx workbook (ExcelJS) and starts the download. */
+/**
+ * Exports rows to an .xlsx workbook and starts the download.
+ * ExcelJS (~940 kB) is loaded on demand with a dynamic import(): it becomes a separate
+ * chunk that is downloaded only when the user actually clicks "Export XLSX".
+ */
 export async function exportLogXlsx(rows: readonly TrainingLogEntry[]) {
+  const { default: ExcelJS } = await import('exceljs');
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet('Training log');
   ws.columns = [

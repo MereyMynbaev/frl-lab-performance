@@ -4,5 +4,5 @@ export { runsReducer, fetchRuns, changeRunStatus, type RunsState } from './model
 export { catalogReducer, fetchScenarios, type CatalogState } from './model/catalogSlice';
 export { aggregateRuns } from './model/selectors';
 
-export { default as ExperimentsPage } from './containers/ExperimentsPage';
-export { default as ExperimentDetailsPage } from './containers/ExperimentDetailsPage';
+export const loadExperimentsPage = () => import('./containers/ExperimentsPage');
+export const loadExperimentDetailsPage = () => import('./containers/ExperimentDetailsPage');

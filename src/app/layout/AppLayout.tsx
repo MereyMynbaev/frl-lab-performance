@@ -1,10 +1,11 @@
+import { Suspense } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useCan } from '@/core/access';
 import { useAuth } from '@/features/auth';
 import { ROLE_LABEL } from '@/shared/api/labels';
 import { NotificationCenter } from '@/features/notifications';
 import { PerfHud, isPerfHudEnabled } from '@/shared/perf';
-import { Avatar, ErrorBoundary } from '@/shared/ui';
+import { Avatar, ErrorBoundary, PageLoader } from '@/shared/ui';
 
 const showPerfHud = isPerfHudEnabled();
 
@@ -62,7 +63,9 @@ export function AppLayout() {
         <main id="main" className="content">
           {/* A crash inside one page is contained and reset on navigation. */}
           <ErrorBoundary resetKey={location.pathname}>
-            <Outlet />
+            <Suspense fallback={<PageLoader />}>
+              <Outlet />
+            </Suspense>
           </ErrorBoundary>
         </main>
       </div>

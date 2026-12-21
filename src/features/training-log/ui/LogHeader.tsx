@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { SortKey, SortState } from '../model/logView';
 
 export const COLUMNS: Array<{ label: string; key?: SortKey; numeric?: boolean }> = [
@@ -14,7 +15,7 @@ export const COLUMNS: Array<{ label: string; key?: SortKey; numeric?: boolean }>
   { label: 'MB', key: 'updateMb', numeric: true },
 ];
 
-export function LogHeader({ sort, onSort }: { sort: SortState | null; onSort: (key: SortKey) => void }) {
+export const LogHeader = memo(function LogHeader({ sort, onSort }: { sort: SortState | null; onSort: (key: SortKey) => void }) {
   return (
     <div className="log-row log-row--head" role="row">
       {COLUMNS.map((c) => {
@@ -39,4 +40,4 @@ export function LogHeader({ sort, onSort }: { sort: SortState | null; onSort: (k
       })}
     </div>
   );
-}
+});

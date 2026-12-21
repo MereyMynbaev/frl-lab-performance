@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { METHOD_META } from '@/shared/api/labels';
 import type { LogSummary as Summary } from '../model/logView';
 
 const f1 = (x: number) => x.toFixed(1);
 
-export function LogSummary({ summary }: { summary: Summary }) {
+export const LogSummary = memo(function LogSummary({ summary }: { summary: Summary }) {
   const peak = Math.max(1, ...summary.histogram);
   return (
     <section className="log-summary" aria-label="Summary of visible rows">
@@ -39,4 +40,4 @@ export function LogSummary({ summary }: { summary: Summary }) {
       </div>
     </section>
   );
-}
+});

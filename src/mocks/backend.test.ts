@@ -1,5 +1,5 @@
 import { ApiError } from '@/core/http';
-import type { AnalyticsSummary, AppNotification, Experiment, Run } from '@/shared/api/contracts';
+import type { AnalyticsSummary, AppNotification, Experiment, Run, TrainingLogResponse } from '@/shared/api/contracts';
 import { createTestHttp, login } from '@/test/utils';
 import { DEMO_ACCOUNTS } from './db';
 
@@ -75,5 +75,18 @@ describe('mock REST backend', () => {
   it('simulates network failures', async () => {
     const { http } = createTestHttp({ failureRate: 1 });
     await expect(http.post('/auth/login', DEMO_ACCOUNTS.researcher)).rejects.toMatchObject({ status: 503 });
+  });
+
+  it('serves a deterministic training log of the requested size (≥ 2 000 records)', async () => {
+    const { http, setToken } = createTestHttp();
+    await login(http, setToken);
+    const a = await http.get<TrainingLogResponse>('/training-log?limit=2000');
+    const b = await http.get<TrainingLogResponse>('/training-log?limit=2000');
+    expect(a.total).toBe(2000);
+    expect(new Set(a.entries.map((e) => e.id)).size).toBe(2000);
+    expect(a.entries.slice(0, 50)).toEqual(b.entries.slice(0, 50));
+    // FRL episodes after a FedAvg round carry update traffic; other methods never do.
+    expect(a.entries.some((e) => e.method === 'frl_fedavg' && e.aggregated && e.updateMb > 0)).toBe(true);
+    expect(a.entries.filter((e) => e.method !== 'frl_fedavg').every((e) => e.updateMb === 0)).toBe(true);
   });
 });

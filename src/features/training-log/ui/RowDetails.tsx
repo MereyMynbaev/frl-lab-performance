@@ -1,8 +1,9 @@
+import { memo } from 'react';
 import type { TrainingLogEntry } from '@/shared/api/contracts';
 import { FLOW_LABEL, METHOD_META } from '@/shared/api/labels';
 import { Card } from '@/shared/ui';
 
-export function RowDetails({ entry }: { entry: TrainingLogEntry | null }) {
+export const RowDetails = memo(function RowDetails({ entry }: { entry: TrainingLogEntry | null }) {
   return (
     <Card title="Episode details" className="log-details">
       {entry ? (
@@ -37,4 +38,4 @@ export function RowDetails({ entry }: { entry: TrainingLogEntry | null }) {
       )}
     </Card>
   );
-}
+});

@@ -1,0 +1,242 @@
+[
+  {
+    "group": "Rendering (React Profiler, 10 000 records)",
+    "metric": "React render time on mount",
+    "unit": "ms",
+    "baseline": 321.90000001341105,
+    "optimized": 11.600000001490116,
+    "improvementPct": 96.39639639608362
+  },
+  {
+    "group": "",
+    "metric": "Time until the table is rendered (from navigation)",
+    "unit": "ms",
+    "baseline": 886.2000000011176,
+    "optimized": 763.3000000007451,
+    "improvementPct": 13.868201308984151
+  },
+  {
+    "group": "",
+    "metric": "Main-thread blocking time while loading",
+    "unit": "ms",
+    "baseline": 1914,
+    "optimized": 0,
+    "improvementPct": 100
+  },
+  {
+    "group": "",
+    "metric": "Row components rendered while idle (5 s)",
+    "unit": "",
+    "baseline": 60000,
+    "optimized": 0,
+    "improvementPct": 100
+  },
+  {
+    "group": "",
+    "metric": "Main-thread blocking time while idle (5 s)",
+    "unit": "ms",
+    "baseline": 2328,
+    "optimized": 0,
+    "improvementPct": 100
+  },
+  {
+    "group": "",
+    "metric": "Row renders while typing \"bologna\" (7 keys)",
+    "unit": "",
+    "baseline": 30675,
+    "optimized": 24,
+    "improvementPct": 99.92176039119805
+  },
+  {
+    "group": "",
+    "metric": "React render time while typing (7 keys)",
+    "unit": "ms",
+    "baseline": 277.5000000167638,
+    "optimized": 24.499999998137355,
+    "improvementPct": 91.17117117237574
+  },
+  {
+    "group": "",
+    "metric": "Row renders after selecting a row",
+    "unit": "",
+    "baseline": 40000,
+    "optimized": 1,
+    "improvementPct": 99.99749999999999
+  },
+  {
+    "group": "Responsiveness (Event Timing)",
+    "metric": "Search: worst keystroke latency (INP-like)",
+    "unit": "ms",
+    "baseline": 488,
+    "optimized": 32,
+    "improvementPct": 93.44262295081968
+  },
+  {
+    "group": "",
+    "metric": "Search: mean keystroke latency",
+    "unit": "ms",
+    "baseline": 269.7142857142857,
+    "optimized": 22.857142857142858,
+    "improvementPct": 91.52542372881356
+  },
+  {
+    "group": "",
+    "metric": "Sort by waiting time: click latency",
+    "unit": "ms",
+    "baseline": 2328,
+    "optimized": 32,
+    "improvementPct": 98.62542955326461
+  },
+  {
+    "group": "",
+    "metric": "Select a row: click latency",
+    "unit": "ms",
+    "baseline": 768,
+    "optimized": 24,
+    "improvementPct": 96.875
+  },
+  {
+    "group": "",
+    "metric": "Method filter: input latency",
+    "unit": "ms",
+    "baseline": 472,
+    "optimized": 32,
+    "improvementPct": 93.22033898305084
+  },
+  {
+    "group": "",
+    "metric": "Scrolling the table: frames per second",
+    "unit": "fps",
+    "baseline": 6.668790800032511,
+    "optimized": 68.83891693435395,
+    "improvementPct": 932.2548569677482
+  },
+  {
+    "group": "",
+    "metric": "Scrolling: frames longer than 50 ms (of 180)",
+    "unit": "",
+    "baseline": 177,
+    "optimized": 0,
+    "improvementPct": 100
+  },
+  {
+    "group": "Memory / DOM",
+    "metric": "DOM elements on the page",
+    "unit": "",
+    "baseline": 130172,
+    "optimized": 512,
+    "improvementPct": 99.60667424638171
+  },
+  {
+    "group": "",
+    "metric": "JS heap after GC (end of session)",
+    "unit": "MB",
+    "baseline": 98.77279281616211,
+    "optimized": 10.205883026123047,
+    "improvementPct": 89.66731350290111
+  },
+  {
+    "group": "Lighthouse (desktop)",
+    "metric": "Training log: Performance score",
+    "unit": "",
+    "baseline": 64,
+    "optimized": 100,
+    "improvementPct": 56.25
+  },
+  {
+    "group": "",
+    "metric": "Training log: Total Blocking Time",
+    "unit": "ms",
+    "baseline": 2627.1762499999995,
+    "optimized": 0,
+    "improvementPct": 100
+  },
+  {
+    "group": "",
+    "metric": "Training log: Speed Index",
+    "unit": "ms",
+    "baseline": 2512.782723554031,
+    "optimized": 433.0493709864477,
+    "improvementPct": 82.76614341036415
+  },
+  {
+    "group": "",
+    "metric": "Training log: main-thread work",
+    "unit": "ms",
+    "baseline": 8389.409999999558,
+    "optimized": 180.65500000000014,
+    "improvementPct": 97.8466304543465
+  },
+  {
+    "group": "",
+    "metric": "User flow (search, sort, select): INP",
+    "unit": "ms",
+    "baseline": 492.469,
+    "optimized": 34.87,
+    "improvementPct": 92.91935126881083
+  },
+  {
+    "group": "",
+    "metric": "User flow: Total Blocking Time",
+    "unit": "ms",
+    "baseline": 648.9079999999994,
+    "optimized": 0,
+    "improvementPct": 100
+  },
+  {
+    "group": "Loading (bundle)",
+    "metric": "Initial JS, raw",
+    "unit": "kB",
+    "baseline": 1372.4,
+    "optimized": 409.3,
+    "improvementPct": 70.17633343048675
+  },
+  {
+    "group": "",
+    "metric": "Initial JS, gzip",
+    "unit": "kB",
+    "baseline": 409,
+    "optimized": 132.7,
+    "improvementPct": 67.55501222493888
+  },
+  {
+    "group": "",
+    "metric": "JS chunks produced by the build",
+    "unit": "",
+    "baseline": 1,
+    "optimized": 16,
+    "improvementPct": null
+  },
+  {
+    "group": "",
+    "metric": "Login page (mobile preset): JS transferred",
+    "unit": "kB",
+    "baseline": 411.255859375,
+    "optimized": 133.369140625,
+    "improvementPct": 67.57027587942801
+  },
+  {
+    "group": "",
+    "metric": "Login page (mobile preset): JS boot-up time",
+    "unit": "ms",
+    "baseline": 180.775999999999,
+    "optimized": 99.99200000000017,
+    "improvementPct": 44.6873478780365
+  },
+  {
+    "group": "",
+    "metric": "Login page (mobile preset): Total Blocking Time",
+    "unit": "ms",
+    "baseline": 84,
+    "optimized": 3.5,
+    "improvementPct": 95.83333333333334
+  },
+  {
+    "group": "",
+    "metric": "Login page (mobile preset): LCP",
+    "unit": "ms",
+    "baseline": 755.8828000000001,
+    "optimized": 756.1818000000001,
+    "improvementPct": -0.03955639683823711
+  }
+]
