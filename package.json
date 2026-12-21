@@ -1,0 +1,53 @@
+{
+  "name": "frl-lab-perf",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FRL Lab — performance profiling and optimization of a data-intensive React dashboard (Assignment 2)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:profile": "tsc -b && cross-env PROFILE=1 vite build",
+    "perf:measure": "node perf/measure.mjs",
+    "perf:lighthouse": "node perf/lighthouse.mjs",
+    "perf:bundle": "node perf/bundle-stats.mjs",
+    "perf:compare": "node perf/compare.mjs"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.8.2",
+    "exceljs": "^4.4.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^7.6.2",
+    "react-window": "^2.5.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.5.1",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.28.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.2.0",
+    "jsdom": "^26.1.0",
+    "lighthouse": "^13.9.1",
+    "puppeteer-core": "^26.3.0",
+    "rollup-plugin-visualizer": "^7.3.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.33.1",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.2"
+  }
+}

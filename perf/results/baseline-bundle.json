@@ -1,0 +1,31 @@
+{
+  "label": "baseline",
+  "jsChunks": 1,
+  "totalJs": {
+    "rawKb": 1372.4,
+    "gzipKb": 409,
+    "brotliKb": 336.7
+  },
+  "initialJs": {
+    "files": [
+      "index-CEhhIWvQ.js"
+    ],
+    "rawKb": 1372.4,
+    "gzipKb": 409,
+    "brotliKb": 336.7
+  },
+  "files": [
+    {
+      "file": "index-CEhhIWvQ.js",
+      "rawKb": 1372.4,
+      "gzipKb": 409,
+      "brotliKb": 336.7
+    },
+    {
+      "file": "index-gNbB1kfZ.css",
+      "rawKb": 17,
+      "gzipKb": 4.2,
+      "brotliKb": 3.7
+    }
+  ]
+}
